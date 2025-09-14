@@ -1,0 +1,22 @@
+types = {
+    "Normal",
+    "Fighting",
+    "Fire",
+    "Water",
+    "Flying",
+    "Grass",
+    "Poison",
+    "Electric",
+    "Ground",
+    "Psychic",
+    "Rock",
+    "Ice",
+    "Bug",
+    "Dragon",
+    "Ghost",
+    "Dark",
+    "Steel",
+    "Fairy",
+    "Stellar",
+    "???"
+}

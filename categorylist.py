@@ -1,0 +1,5 @@
+categories = {
+    "Physical",
+    "Special",
+    "Status"
+}
