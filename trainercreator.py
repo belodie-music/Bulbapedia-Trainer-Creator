@@ -275,36 +275,99 @@ def create_trainer():
     print()
 
     #Get Pokémon
-    for i in range(int(pokemon_count)):
-        data += create_pokemon(game)
-        print()
+    if pokemon_count == 4:
+        for i in range(2):
+            data += create_pokemon(game)
+        if battle_type == "Tag":
+            cs = colour_scheme_1
+        else:
+            cs = colour_scheme
+        if cs.startswith("|"):
+            data += "{{Party/Div|color={{Locationcolor/med"+cs+"}}}}\n"
+        elif cs != "Custom":
+            data += "{{Party/Div|color={{"+border_colour+" color}}}}\n"
+        else:
+            data += "{{Party/Div|color="+cs+"}}"
+        for i in range(2):
+            data += create_pokemon(game)
+    elif pokemon_count == 5:
+        for i in range(3):
+            data += create_pokemon(game)
+        if battle_type == "Tag":
+            cs = colour_scheme_1
+        else:
+            cs = colour_scheme
+        if cs.startswith("|"):
+            data += "{{Party/Div|color={{Locationcolor/med"+cs+"}}}}\n"
+        elif cs != "Custom":
+            data += "{{Party/Div|color={{"+border_colour+" color}}}}\n"
+        else:
+            data += "{{Party/Div|color="+cs+"}}"
+        for i in range(2):
+            data += create_pokemon(game)
+    else:
+        for i in range(int(pokemon_count)):
+            data += create_pokemon(game)
+            print()
     
     #Get Remaining Tag Battle Pokémon
     if battle_type == "Tag":
         border_colour = input("What colour would you like the dividing line between the two teams to be? Please use a 6-digit hex code, without the #, or a non-custom colour scheme (if you do this, you will be asked whether you want light, regular or dark; input nothing to receive a list of colour schemes): ")
-        if colour_scheme == "":
+        if border_colour == "":
             print("The list of colour schemes is as follows:")
             for option in valid_schemes:
                 print(option)
-        elif valid_schemes.__contains__(colour_scheme):
+        elif valid_schemes.__contains__(border_colour):
             border_shade = input("Would you ike to use the light, regular or dark version of this colour scheme? ").lower()
             match border_shade:
                 case "light","dark":
-                    if colour_scheme.startswith("|"):
+                    if border_colour.startswith("|"):
                         data += "{{Party/Div|color={{Locationcolor/"+border_shade+border_colour+"}}}}\n"
                     else:
                         data += "{{Party/Div|color={{"+border_colour+" color "+border_shade+"}}}}\n"
                 case "regular":
-                    if colour_scheme.startswith("|"):
+                    if border_colour.startswith("|"):
                         data += "{{Party/Div|color={{Locationcolor/med"+border_colour+"}}}}\n"
                     else:
                         data += "{{Party/Div|color={{"+border_colour+" color}}}}\n"
         else:
             data += "{{Party/Div|color="+border_colour+"}}\n"
         
-        for i in range(int(pokemon_count_2)):
-            data += create_pokemon(game)
-            print()
+        if pokemon_count_2 == 4:
+            for i in range(2):
+                data += create_pokemon(game)
+            if battle_type == "Tag":
+                cs = colour_scheme_1
+            else:
+                cs = colour_scheme
+            if cs.startswith("|"):
+                data += "{{Party/Div|color={{Locationcolor/med"+cs+"}}}}\n"
+            elif cs != "Custom":
+                data += "{{Party/Div|color={{"+border_colour+" color}}}}\n"
+            else:
+                data += "{{Party/Div|color="+cs+"}}"
+            data += "|style="+'"'+"margin:auto"+'"'+"\n"
+            for i in range(2):
+                data += create_pokemon(game)
+        elif pokemon_count_2 == 5:
+            for i in range(3):
+                data += create_pokemon(game)
+            if battle_type == "Tag":
+                cs = colour_scheme_1
+            else:
+                cs = colour_scheme
+            if cs.startswith("|"):
+                data += "{{Party/Div|color={{Locationcolor/med"+cs+"}}}}\n"
+            elif cs != "Custom":
+                data += "{{Party/Div|color={{"+border_colour+" color}}}}\n"
+            else:
+                data += "{{Party/Div|color="+cs+"}}"
+            for i in range(2):
+                data += create_pokemon(game)
+        else:
+            for i in range(int(pokemon_count_2)):
+                data += create_pokemon(game)
+                print()
 
     data += "{{Party/Footer}}"
     return data
