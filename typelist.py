@@ -18,5 +18,6 @@ types = {
     "Steel",
     "Fairy",
     "Stellar",
-    "???"
+    "???",
+    "Shadow"
 }

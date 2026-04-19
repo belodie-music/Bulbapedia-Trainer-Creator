@@ -886,5 +886,6 @@ move_info = {
     "Supercell Slam": ["Electric", "Physical"],
     "Psychic Noise": ["Psychic", "Special"],
     "Upper Hand": ["Fighting", "Physical"],
-    "Malignant Chain": ["Poison", "Special"]
+    "Malignant Chain": ["Poison", "Special"],
+    "Nihil Light": ["Dragon", "Special"]
 }
